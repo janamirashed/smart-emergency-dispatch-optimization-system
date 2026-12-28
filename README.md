@@ -2,13 +2,23 @@
 
 # Smart Emergency Dispatch Optimization System
 
-*An automated emergency dispatch platform powered by hand-written MySQL 8 transactions, priority aging, and real-time STOMP WebSockets — featuring a Spring Boot REST API, a Flutter mobile app for citizens and operators, a live admin web map, and distributed load-testing tools.*
+**An automated emergency dispatch platform powered by hand-written MySQL 8 transactions, priority aging, and real-time STOMP WebSockets, featuring a Spring Boot REST API, a Flutter mobile app for citizens and operators, a live admin web map, and distributed load-testing tools.**
 
-![Java](https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL_8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+[![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://www.java.com/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.4-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![MySQL](https://img.shields.io/badge/MySQL_8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+
+<sub>
+<a href="#overview">Overview</a> &nbsp;·&nbsp;
+<a href="#ui">UI</a> &nbsp;·&nbsp;
+<a href="#features">Features</a> &nbsp;·&nbsp;
+<a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+<a href="#load-testing-results">Load Testing</a> &nbsp;·&nbsp;
+<a href="#project-structure">Structure</a> &nbsp;·&nbsp;
+<a href="#getting-started">Run Locally</a>
+</sub>
 
 </div>
 
@@ -25,18 +35,18 @@ Smart Emergency Dispatch Optimization System automates emergency unit assignment
 ### Admin Live Map & Statistics Panel
 
 <div align="center">
-  <img src="assets/admin_map.png" alt="Admin Live Map and System Statistics Panel" width="85%">
+  <img src="assets/admin_map.png" alt="Admin Live Map and System Statistics Panel" width="85%" />
 </div>
 
 ### Mobile App (Citizen & Operator)
 
-| Citizen — Home | Citizen — Report Incident | Citizen — My Incidents |
-|----------------|---------------------------|------------------------|
-| <img src="assets/mobile_citizen_home.jpeg" alt="Citizen Home Screen" width="220"> | <img src="assets/mobile_citizen_report.jpeg" alt="Citizen Report Incident Screen" width="220"> | <img src="assets/mobile_citizen_incidents.jpeg" alt="Citizen My Incidents Screen" width="220"> |
+| Citizen: Home | Citizen: Report Incident | Citizen: My Incidents |
+| :--- | :--- | :--- |
+| <img src="assets/mobile_citizen_home.jpeg" alt="Citizen Home Screen" width="220" /> | <img src="assets/mobile_citizen_report.jpeg" alt="Citizen Report Incident Screen" width="220" /> | <img src="assets/mobile_citizen_incidents.jpeg" alt="Citizen My Incidents Screen" width="220" /> |
 
-| Operator — Duty Setup | Operator — Available on Map | Operator — Resolved History |
-|-----------------------|-----------------------------|-----------------------------|
-| <img src="assets/mobile_operator_duty.jpeg" alt="Operator Duty Screen" width="220"> | <img src="assets/mobile_operator_available.jpeg" alt="Operator Available Map Screen" width="220"> | <img src="assets/mobile_operator_history.jpeg" alt="Operator History Screen" width="220"> |
+| Operator: Duty Setup | Operator: Available on Map | Operator: Resolved History |
+| :--- | :--- | :--- |
+| <img src="assets/mobile_operator_duty.jpeg" alt="Operator Duty Screen" width="220" /> | <img src="assets/mobile_operator_available.jpeg" alt="Operator Available Map Screen" width="220" /> | <img src="assets/mobile_operator_history.jpeg" alt="Operator History Screen" width="220" /> |
 
 ---
 
@@ -55,7 +65,7 @@ Smart Emergency Dispatch Optimization System automates emergency unit assignment
 ## Architecture
 
 | Component | Technology | Role |
-|-----------|------------|------|
+| :--- | :--- | :--- |
 | **Database** | MySQL 8.0 (`backend/src/main/resources/db/`) | Normalized tables, views, triggers, `sp_dispatch_next`, spatial distance & locking |
 | **Backend API & WS** | Java 21 + Spring Boot 3.4 (`backend/`) | JWT auth, REST endpoints, STOMP WebSocket broker, batched admin map updates |
 | **Admin Web Map** | Vanilla JS + Leaflet (`backend/.../static/admin/`) | Live map of incidents/units and SQL-backed statistics panel |
@@ -70,7 +80,7 @@ Smart Emergency Dispatch Optimization System automates emergency unit assignment
 Evaluated across a ~2 km × 2 km area of Alexandria (`120 km/h` operator speed, `2–3 s` location updates, `0–2 s` on-scene time):
 
 | Tier | Operators | Incidents | Window (s) | Success Rate | Avg Latency (ms) | P95 Latency (ms) | Total Resolution (s) |
-|------|-----------|-----------|------------|--------------|------------------|------------------|----------------------|
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Baseline** | 100 | 1,000 | 300 | 100% | 17.39 | 45.00 | 600.74 |
 | **Stress** | 500 | 5,000 | 300 | 100% | 19.75 | 52.31 | 622.37 |
 | **Spike** | 1,000 | 1,000 | 30 | 100% | 100.16 | 242.41 | 147.54 |
@@ -78,6 +88,9 @@ Evaluated across a ~2 km × 2 km area of Alexandria (`120 km/h` operator speed, 
 ---
 
 ## Project Structure
+
+<details>
+<summary><b>View directory tree</b></summary>
 
 ```text
 Smart-Emergency-Dispatch-Optimization-System/
@@ -88,6 +101,8 @@ Smart-Emergency-Dispatch-Optimization-System/
 ├── assets/               # UI screenshots for documentation
 └── concurrency_test.py   # 50+ concurrent assignment stress script
 ```
+
+</details>
 
 ---
 
@@ -125,3 +140,14 @@ python3 operator_load.py --tier baseline
 # Terminal 2: Start citizen load generator
 python3 citizen_load.py --tier baseline
 ```
+
+---
+
+<div align="center">
+<sub>
+<strong>Jana Rashed</strong> &nbsp;·&nbsp;
+<a href="https://github.com/janamirashed">GitHub</a> &nbsp;·&nbsp;
+<a href="https://www.linkedin.com/in/jana-rashed/">LinkedIn</a> &nbsp;·&nbsp;
+<a href="https://janamirashed.github.io/my-portfolio/">Portfolio</a>
+</sub>
+</div>
